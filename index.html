@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTTP Monitor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="logo">HTTP<b>Monitor</b></span>
+    <button id="logout-btn" class="btn btn-outline" type="button" hidden>Log out</button>
+  </header>
+
+  <section class="hero">
+    <h1>Know when your websites go down</h1>
+    <p>Track the status, daily statistics and alerts of your URLs in one place.</p>
+  </section>
+
+  <main class="container">
+
+    <!-- ========== Authentication view ========== -->
+    <!-- novalidate: validation is done in app.js so we can show our own messages -->
+    <section id="auth-view" hidden>
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="diamond"><span>&#10003;</span></div>
+          <h3>URL Monitoring</h3>
+          <p>Choose the check interval and failure threshold.</p>
+        </article>
+        <article class="feature">
+          <div class="diamond"><span>%</span></div>
+          <h3>Daily Statistics</h3>
+          <p>Compare successful and failed checks.</p>
+        </article>
+        <article class="feature">
+          <div class="diamond"><span>!</span></div>
+          <h3>Alerts</h3>
+          <p>See when a URL kept failing.</p>
+        </article>
+      </div>
+
+      <div id="auth-message" class="message" role="alert" hidden></div>
+
+      <div class="auth-grid">
+        <form id="login-form" class="card" novalidate>
+          <h2>Sign in</h2>
+          <label>Username
+            <input name="username" autocomplete="username">
+          </label>
+          <label>Password
+            <input name="password" type="password" autocomplete="current-password">
+          </label>
+          <button class="btn" type="submit">Sign in</button>
+        </form>
+
+        <form id="register-form" class="card" novalidate>
+          <h2>Create account</h2>
+          <label>Username
+            <input name="username" autocomplete="username">
+            <small>3-32 characters: English letters, digits and _</small>
+          </label>
+          <label>Password
+            <input name="password" type="password" autocomplete="new-password">
+            <small>8-64 characters</small>
+          </label>
+          <button class="btn" type="submit">Register</button>
+          <div id="register-message" class="message" role="alert" hidden></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========== Dashboard view ========== -->
+    <div id="dashboard-view" hidden>
+
+      <!-- Counters filled from the GET /urls response -->
+      <section class="summary">
+        <div class="feature"><div class="diamond"><span id="count-total">-</span></div><h3>Total URLs</h3></div>
+        <div class="feature"><div class="diamond up"><span id="count-up">-</span></div><h3>Up</h3></div>
+        <div class="feature"><div class="diamond down"><span id="count-down">-</span></div><h3>Down</h3></div>
+        <div class="feature"><div class="diamond pending"><span id="count-pending">-</span></div><h3>Pending</h3></div>
+      </section>
+
+      <!-- Add a new URL -->
+      <section class="card">
+        <h2>Add a new URL</h2>
+        <form id="add-form" class="inline-form" novalidate>
+          <label class="grow">URL
+            <input name="url" type="url" placeholder="https://example.com">
+          </label>
+          <label>Interval (seconds)
+            <input name="interval_seconds" type="number" min="30" max="300" value="60">
+          </label>
+          <label>Failure threshold
+            <input name="failure_threshold" type="number" min="0" max="100" value="3">
+          </label>
+          <button class="btn" type="submit">Add URL</button>
+        </form>
+        <div id="add-message" class="message" role="alert" hidden></div>
+      </section>
+
+      <!-- List of URLs -->
+      <section class="card">
+        <div class="card-head">
+          <h2>My URLs</h2>
+          <button id="refresh-btn" class="btn btn-outline" type="button">Refresh</button>
+        </div>
+        <div id="urls-message" class="message" role="status" hidden></div>
+        <div id="urls-list" class="url-grid"></div>
+      </section>
+
+      <!-- Daily statistics and alerts of the selected URL -->
+      <section class="card">
+        <h2>Statistics and alerts</h2>
+        <form id="stats-form" class="inline-form" novalidate>
+          <label class="grow">URL
+            <select id="url-select" name="url_id"></select>
+          </label>
+          <label>Date (UTC)
+            <input name="date" type="date">
+          </label>
+          <button class="btn" type="submit">Show</button>
+        </form>
+
+        <div class="details-grid">
+          <div>
+            <h3>Daily statistics</h3>
+            <div id="stats-result"><p class="empty">Select a URL and a date.</p></div>
+          </div>
+          <div>
+            <h3>Alerts</h3>
+            <div id="alerts-result"><p class="empty">Select a URL.</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- config.js must be loaded before app.js -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
